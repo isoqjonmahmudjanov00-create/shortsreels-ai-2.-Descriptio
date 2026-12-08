@@ -1,0 +1,65 @@
+<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b12"><title>ShortsReels AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090b12;color:#f5f6fb;font:15px system-ui}.app{max-width:520px;margin:auto;padding:18px 16px 90px}.top,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-size:21px;font-weight:800}.brand span{color:#a78bfa}select,textarea{background:#0d1422;color:white;border:1px solid #303b52;border-radius:12px;padding:12px;font:inherit;width:100%}.lang{width:auto}.card{background:#151b29;border:1px solid #293247;border-radius:18px;padding:16px;margin:14px 0}h1{font-size:27px;line-height:1.15;margin:16px 0 8px}.muted,.note{color:#9aa6bd;line-height:1.5}.label{font-size:13px;color:#9aa6bd;margin:12px 0 7px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice,.secondary{background:#0d1422;color:white;border:1px solid #303b52;border-radius:12px;padding:12px}.choice.active{border-color:#8b5cf6;background:#251d40}.choice b,.choice small{display:block}.choice small{color:#9aa6bd;margin-top:5px}.primary{width:100%;border:0;border-radius:13px;padding:14px;color:white;font-weight:800;background:linear-gradient(100deg,#7c3aed,#2563eb);margin-top:13px}.price{font-size:23px;font-weight:800;margin:8px 0}.plan{background:#101622;border:1px solid #303b52;border-radius:14px;padding:13px}.hidden{display:none}.status{background:#10251f;border:1px solid #245443;color:#a7f3d0;padding:12px;border-radius:12px;margin-top:10px;font-size:13px}.bottom{position:fixed;z-index:9999;bottom:0;left:0;right:0;background:#0b0e16;border-top:1px solid #293247;padding-bottom:env(safe-area-inset-bottom);pointer-events:auto}.nav button{position:relative;z-index:10000;min-width:58px;min-height:54px;padding:6px 4px;touch-action:manipulation;cursor:pointer;pointer-events:auto}.nav{max-width:520px;margin:auto;display:flex;justify-content:space-around;padding:10px 0}.nav button{background:none;border:0;color:#9aa6bd;font-size:12px}.nav button.active{color:#c4b5fd}.nav span{display:block;font-size:20px;margin-bottom:3px}
+</style>
+<div class="app"><header class="top"><div class="brand">ShortsReels <span>AI</span></div><select id="lang" class="lang"><option value="uz">UZ</option><option value="ru">RU</option></select></header>
+<main id="home"><h1 data-uz="G‘oyangizni videoga aylantiring" data-ru="Превратите идею в видео">G‘oyangizni videoga aylantiring</h1><p class="muted" data-uz="Shorts va Reels uchun AI video yaratish studiyasi." data-ru="AI-студия для создания видео Shorts и Reels.">Shorts va Reels uchun AI video yaratish studiyasi.</p>
+<section class="card"><div class="label" data-uz="Yaratish usuli" data-ru="Способ создания">Yaratish usuli</div><div class="grid"><button class="choice active"><b>✍️ <span data-uz="Matndan video" data-ru="Текст в видео">Matndan video</span></b><small data-uz="Matn yozing" data-ru="Введите описание">Matn yozing</small></button><button class="choice"><b>🖼️ <span data-uz="Rasmdan video" data-ru="Из фото в видео">Rasmdan video</span></b><small data-uz="Rasm tanlang" data-ru="Выберите фото">Rasm tanlang</small></button></div>
+<div class="label" data-uz="Video g‘oyasi" data-ru="Идея видео">Video g‘oyasi</div><textarea id="idea" placeholder="Masalan: Toshkentdagi tungi shahar..."></textarea><div class="grid"><div><div class="label">Davomiyligi</div><select><option>15 soniya</option><option selected>30 soniya</option><option>45 soniya</option><option>60 soniya</option></select></div><div><div class="label">Format</div><select><option>9:16 — Shorts</option><option>16:9</option><option>1:1</option></select></div></div><button id="generate" class="primary" data-uz="Video yaratishni boshlash" data-ru="Начать создание видео">Video yaratishni boshlash</button><div id="msg" class="status hidden" data-uz="Bu sinov maketi. AI video xizmati hali ulanmagan." data-ru="Это демо-макет. AI-видео пока не подключено.">Bu sinov maketi. AI video xizmati hali ulanmagan.</div></section>
+<section class="card"><div class="row"><b data-uz="Hisobingiz" data-ru="Ваш баланс">Hisobingiz</b><small>DEMO</small></div><div class="row"><div><div class="label">AI kreditlar</div><b style="font-size:25px">0</b></div><button class="secondary" onclick="show('plans')">Kredit olish</button></div></section>
+<section class="card"><b>Saqlangan loyihalar</b><p class="note">Hozircha loyihalar yo‘q. Yaratgan loyihalaringiz shu yerda ko‘rinadi.</p></section></main>
+<main id="voice" class="hidden"><h1>O‘zbekcha ovoz studiyasi</h1><p class="muted">Matnni erkak yoki ayol ovozida o‘qing. Birinchi ishga tushishda taxminan 117 MB model yuklanadi; internet kerak.</p><section class="card"><div class="label">O‘qiladigan matn</div><textarea id="ttsText" rows="5" placeholder="Ovozga aylantiriladigan matnni yozing..."></textarea><div class="grid"><div><div class="label">Ovoz</div><select id="ttsVoice"><option value="m1">Erkak ovozi</option><option value="f1">Ayol ovozi</option></select></div><div><div class="label">Uslub</div><select id="ttsManner"><option value="warm">Iliq</option><option value="neutral">Oddiy</option><option value="cheerful">Quvnoq</option><option value="calm">Sokin</option></select></div></div><button id="ttsGenerate" class="primary">Ovoz yaratish</button><div id="ttsStatus" class="status" aria-live="polite">Tayyor. Matn kiriting va tugmani bosing.</div><audio id="ttsPlayer" controls style="width:100%;margin-top:12px;display:none"></audio><a id="ttsDownload" class="secondary" style="display:none;margin-top:10px;text-align:center;display:block" download="shortsreels-ovoz.wav">WAV faylni yuklab olish</a></section></main>
+<main id="plans" class="hidden"><h1>Tariflar va kreditlar</h1><p class="muted">Oylik tarif va qo‘shimcha kredit xaridi.</p><div class="grid"><div class="plan"><b>START</b><div class="price">29 000</div><small>UZS / oy</small></div><div class="plan"><b>PRO</b><div class="price">59 000</div><small>UZS / oy</small></div><div class="plan" style="grid-column:1/-1"><b>PREMIUM</b><div class="price">99 000 UZS</div><small>oyiga</small></div></div><section class="card"><b>Qo‘shimcha kreditlar</b><p class="note">Tarifdan tashqari kredit sotib olish imkoniyati rejalashtirilgan.</p></section><p class="note">Click, Payme, Uzum va bank kartalari hali ulanmagan.</p></main>
+<main id="library" class="hidden"><h1>Loyihalarim</h1><p class="muted">Saqlangan videolar va loyihalar shu yerda bo‘ladi.</p></main>
+<main id="profile" class="hidden"><h1>Profil</h1><section class="card"><b>Kirish va xavfsizlik</b><p class="note">Telefon + SMS va Google orqali kirish keyingi bosqichda ulanadi.</p></section><section class="card"><b>Offline imkoniyatlar</b><p class="note">Saqlangan videolarni ko‘rish, kesish, birlashtirish va subtitr matnini tahrirlash rejalashtirilgan. AI generatsiyasi uchun internet kerak.</p></section></main></div>
+<nav class="bottom"><div class="nav"><button class="active" data-page="home"><span>✦</span>Yaratish</button><button data-page="voice"><span>🔊</span>Ovoz</button><button data-page="plans"><span>◈</span>Tariflar</button><button data-page="library"><span>▣</span>Loyihalar</button><button data-page="profile"><span>●</span>Profil</button></div></nav>
+<script type="module">
+const btn=document.getElementById('ttsGenerate');
+const status=document.getElementById('ttsStatus');
+const player=document.getElementById('ttsPlayer');
+const download=document.getElementById('ttsDownload');
+let model=null;
+function wavBlob(samples, rate=24000){
+  const buffer=new ArrayBuffer(44+samples.length*2); const view=new DataView(buffer);
+  const write=(o,t)=>{for(let i=0;i<t.length;i++)view.setUint8(o+i,t.charCodeAt(i));};
+  write(0,'RIFF'); view.setUint32(4,36+samples.length*2,true); write(8,'WAVE'); write(12,'fmt '); view.setUint32(16,16,true); view.setUint16(20,1,true); view.setUint16(22,1,true); view.setUint32(24,rate,true); view.setUint32(28,rate*2,true); view.setUint16(32,2,true); view.setUint16(34,16,true); write(36,'data'); view.setUint32(40,samples.length*2,true);
+  let o=44; for(let i=0;i<samples.length;i++,o+=2){let v=Math.max(-1,Math.min(1,samples[i]));view.setInt16(o,v<0?v*32768:v*32767,true);} return new Blob([buffer],{type:'audio/wav'});
+}
+btn.addEventListener('click',async()=>{
+ const text=document.getElementById('ttsText').value.trim();
+ if(!text){status.textContent='Avval matn yozing.';return;}
+ btn.disabled=true; btn.textContent='Tayyorlanmoqda...'; player.style.display='none'; download.style.display='none';
+ try{
+   if(!model){status.textContent='Ovoz modeli yuklanmoqda. Birinchi marta 117 MB atrofida yuklanishi mumkin. Sahifani yopmang...'; const mod=await import('https://esm.sh/gapiring'); model=await mod.Gapiring.load();}
+   status.textContent='Ovoz yaratilmoqda...';
+   const audio=await model.speak(text,{voice:document.getElementById('ttsVoice').value,role:'assistant',manner:document.getElementById('ttsManner').value});
+   let samples=audio;
+   if(audio && audio.audio) samples=audio.audio;
+   if(audio && audio.samples) samples=audio.samples;
+   if(!(samples instanceof Float32Array)) samples=Float32Array.from(samples);
+   const blob=wavBlob(samples,24000); const url=URL.createObjectURL(blob);
+   player.src=url; player.style.display='block'; download.href=url; download.style.display='block';
+   status.textContent='Tayyor! Ovoz yaratildi. Tinglash yoki WAV faylni yuklab olish mumkin.';
+ }catch(err){status.textContent='Xatolik: '+(err?.message||String(err))+'. Agar model yuklanmasa, internetni tekshiring yoki Chrome’da qayta oching.';}
+ finally{btn.disabled=false;btn.textContent='Ovoz yaratish';}
+});
+</script>
+<script>
+(function(){
+ const pages=['home','voice','plans','library','profile'];
+ function show(p){
+   if(!pages.includes(p)) return;
+   pages.forEach(function(x){const el=document.getElementById(x);if(el)el.classList.toggle('hidden',x!==p)});
+   document.querySelectorAll('.nav button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-page')===p)});
+   window.scrollTo(0,0);
+ }
+ document.addEventListener('click',function(e){
+   const nav=e.target.closest('.nav button[data-page]');
+   if(nav){e.preventDefault();show(nav.getAttribute('data-page'));return;}
+   const choice=e.target.closest('.choice');
+   if(choice){document.querySelectorAll('.choice').forEach(x=>x.classList.remove('active'));choice.classList.add('active');return;}
+   if(e.target.closest('#generate')){document.getElementById('msg').classList.remove('hidden');}
+ });
+ document.getElementById('lang').addEventListener('change',function(e){const l=e.target.value;document.querySelectorAll('[data-'+l+']').forEach(x=>x.textContent=x.getAttribute('data-'+l));});
+})();
+</script>
